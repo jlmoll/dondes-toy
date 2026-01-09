@@ -1,0 +1,7 @@
+{
+  "name": "Dondes Toy",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
