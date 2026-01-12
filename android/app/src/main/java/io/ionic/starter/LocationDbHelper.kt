@@ -1,0 +1,44 @@
+package io.ionic.starter
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import java.util.Date
+
+class LocationDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+
+    companion object {
+        const val DATABASE_NAME = "locations.db"
+        const val DATABASE_VERSION = 1
+        const val TABLE_NAME = "locations"
+        const val COLUMN_ID = "_id"
+        const val COLUMN_LATITUDE = "latitude"
+        const val COLUMN_LONGITUDE = "longitude"
+        const val COLUMN_TIMESTAMP = "timestamp"
+    }
+
+    override fun onCreate(db: SQLiteDatabase) {
+        val createTable = "CREATE TABLE $TABLE_NAME (" +
+                "$COLUMN_ID INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "$COLUMN_LATITUDE REAL," +
+                "$COLUMN_LONGITUDE REAL," +
+                "$COLUMN_TIMESTAMP INTEGER)"
+        db.execSQL(createTable)
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        db.execSQL("DROP TABLE IF EXISTS $TABLE_NAME")
+        onCreate(db)
+    }
+
+    fun insertLocation(lat: Double, lng: Double): Long {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put(COLUMN_LATITUDE, lat)
+            put(COLUMN_LONGITUDE, lng)
+            put(COLUMN_TIMESTAMP, Date().time)
+        }
+        return db.insert(TABLE_NAME, null, values)
+    }
+}
